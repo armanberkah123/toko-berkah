@@ -351,9 +351,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh pt-safe pb-safe bg-[#F4F6F8] text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-dvh flex-col pt-safe pb-safe bg-[#F4F6F8] text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+      <header className="sticky top-0 z-30 shrink-0 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex h-11 max-w-6xl items-center justify-between gap-2 px-3 sm:h-14 sm:gap-6 sm:px-6">
           {/* Editable Store Name */}
           <div className="min-w-0 shrink-0">
@@ -524,11 +524,11 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-2.5 py-2 sm:px-6 sm:py-6">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-2.5 py-2 sm:px-6 sm:py-6">
         {activeTab === 'kasir' && (
-          <div className="grid grid-cols-1 items-start gap-2 sm:gap-6 lg:grid-cols-12">
-            {/* Left / Top: Arithmetic Calculator */}
-            <div className="lg:col-span-6">
+          <div className="flex flex-1 flex-col gap-2.5 sm:gap-6 lg:grid lg:grid-cols-12 lg:items-stretch">
+            {/* Left / Top: Arithmetic Calculator (stretches vertically to fill screen) */}
+            <div className="flex flex-1 flex-col lg:col-span-6">
               <CashierKeypad
                 expressionDisplay={expressionDisplay}
                 currentDigits={currentDigits}
@@ -543,8 +543,8 @@ export default function App() {
             </div>
 
             {/* Right / Bottom: Total, Uang Dibayar & Kembalian */}
-            <div className="lg:col-span-6">
-              <section className="rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-900 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+            <div className="shrink-0 lg:col-span-6">
+              <section className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3 text-slate-900 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
                 <div className="flex items-baseline justify-between border-b border-slate-200 pb-1.5 sm:pb-4 dark:border-slate-800">
                   <span className="text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-300">
                     Total Belanja

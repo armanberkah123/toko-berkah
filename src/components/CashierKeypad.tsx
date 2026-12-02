@@ -30,17 +30,17 @@ export function CashierKeypad({
     : formatAngka(liveTotal);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-2.5 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+    <div className="flex h-full flex-1 flex-col rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
       {/* Calculator Screen */}
-      <div className="mb-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 sm:mb-4 sm:px-4 sm:py-3.5 dark:border-slate-800 dark:bg-slate-950/75">
-        <div className="min-h-[16px] overflow-x-auto text-right text-[11px] font-medium text-slate-500 font-mono-tabular whitespace-nowrap sm:min-h-[20px] sm:text-xs dark:text-slate-400">
+      <div className="mb-2.5 shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 sm:mb-4 sm:px-4 sm:py-3.5 dark:border-slate-800 dark:bg-slate-950/75">
+        <div className="min-h-[18px] overflow-x-auto text-right text-xs font-medium text-slate-500 font-mono-tabular whitespace-nowrap sm:min-h-[20px] dark:text-slate-400">
           {expressionDisplay || '0'}
         </div>
         <div className="mt-0.5 flex items-baseline justify-between gap-3 sm:mt-1">
-          <span className="text-[11px] font-semibold text-slate-500 sm:text-xs dark:text-slate-400">
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             {justEvaluated ? 'Total' : 'Kalkulator'}
           </span>
-          <span className="truncate text-2xl font-bold leading-tight tracking-tight text-slate-900 font-mono-tabular sm:text-4xl dark:text-white">
+          <span className="truncate text-3xl font-bold leading-tight tracking-tight text-slate-900 font-mono-tabular sm:text-4xl dark:text-white">
             {mainScreenValue}
           </span>
         </div>
@@ -52,27 +52,27 @@ export function CashierKeypad({
         </div>
       </div>
 
-      {/* 4x5 Calculator Keypad Grid */}
-      <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+      {/* 4x5 Calculator Keypad Grid — stretches vertically to fill available height */}
+      <div className="grid flex-1 grid-cols-4 grid-rows-5 gap-2 sm:gap-2.5">
         <button
           type="button"
           onClick={onClear}
-          className="flex h-9 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-sm font-bold text-rose-700 transition-colors hover:bg-rose-100 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-base dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-900/60"
+          className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-base font-bold text-rose-700 transition-colors hover:bg-rose-100 active:scale-[0.97] sm:min-h-[58px] sm:text-lg dark:border-rose-900/60 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-900/60"
         >
           C
         </button>
         <button
           type="button"
           onClick={onBackspace}
-          className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 active:scale-[0.97] sm:min-h-[58px] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           aria-label="Hapus satu digit"
         >
-          <Delete className="h-4 w-4 sm:h-5 sm:w-5" />
+          <Delete className="h-5 w-5" />
         </button>
         <button
           type="button"
           onClick={() => onPressOperator('×')}
-          className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-base font-semibold text-slate-800 transition-colors hover:bg-slate-200 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-xl dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xl font-semibold text-slate-800 transition-colors hover:bg-slate-200 active:scale-[0.97] sm:min-h-[58px] sm:text-2xl dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           aria-label="Kali"
         >
           ×
@@ -80,7 +80,7 @@ export function CashierKeypad({
         <button
           type="button"
           onClick={() => onPressOperator('-')}
-          className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-base font-semibold text-slate-800 transition-colors hover:bg-slate-200 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-xl dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-xl font-semibold text-slate-800 transition-colors hover:bg-slate-200 active:scale-[0.97] sm:min-h-[58px] sm:text-2xl dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           aria-label="Kurang"
         >
           −
@@ -91,7 +91,7 @@ export function CashierKeypad({
             key={digit}
             type="button"
             onClick={() => onPressDigit(digit)}
-            className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-base font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
+            className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:min-h-[58px] sm:text-2xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
           >
             {digit}
           </button>
@@ -99,7 +99,7 @@ export function CashierKeypad({
         <button
           type="button"
           onClick={() => onPressOperator('+')}
-          className="row-span-2 flex h-full min-h-[78px] items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-xl font-bold text-emerald-700 transition-colors hover:bg-emerald-100 active:scale-[0.97] sm:min-h-[118px] sm:rounded-xl sm:text-2xl dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
+          className="row-span-2 flex h-full min-h-[100px] items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-2xl font-bold text-emerald-700 transition-colors hover:bg-emerald-100 active:scale-[0.97] sm:min-h-[126px] sm:text-3xl dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
           aria-label="Tambah"
         >
           +
@@ -110,7 +110,7 @@ export function CashierKeypad({
             key={digit}
             type="button"
             onClick={() => onPressDigit(digit)}
-            className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-base font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
+            className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:min-h-[58px] sm:text-2xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
           >
             {digit}
           </button>
@@ -121,7 +121,7 @@ export function CashierKeypad({
             key={digit}
             type="button"
             onClick={() => onPressDigit(digit)}
-            className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-base font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
+            className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:min-h-[58px] sm:text-2xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
           >
             {digit}
           </button>
@@ -129,7 +129,7 @@ export function CashierKeypad({
         <button
           type="button"
           onClick={onEquals}
-          className="row-span-2 flex h-full min-h-[78px] items-center justify-center rounded-lg bg-emerald-600 text-xl font-bold text-white transition-colors hover:bg-emerald-700 active:scale-[0.97] sm:min-h-[118px] sm:rounded-xl sm:text-2xl dark:hover:bg-emerald-500"
+          className="row-span-2 flex h-full min-h-[100px] items-center justify-center rounded-xl bg-emerald-600 text-2xl font-bold text-white transition-colors hover:bg-emerald-700 active:scale-[0.97] sm:min-h-[126px] sm:text-3xl dark:hover:bg-emerald-500"
           aria-label="Sama dengan"
         >
           =
@@ -138,21 +138,21 @@ export function CashierKeypad({
         <button
           type="button"
           onClick={() => onPressDigit('0')}
-          className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-base font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
+          className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:min-h-[58px] sm:text-2xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
         >
           0
         </button>
         <button
           type="button"
           onClick={() => onPressDigit('00')}
-          className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-lg dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
+          className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-lg font-semibold text-slate-900 font-mono-tabular transition-colors hover:bg-slate-100 active:scale-[0.97] sm:min-h-[58px] sm:text-xl dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-100 dark:hover:bg-slate-700"
         >
           00
         </button>
         <button
           type="button"
           onClick={() => onPressDigit('000')}
-          className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-xs font-bold text-slate-800 font-mono-tabular transition-colors hover:bg-slate-200 active:scale-[0.97] sm:h-auto sm:min-h-[54px] sm:rounded-xl sm:text-base dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="flex h-full min-h-[46px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-sm font-bold text-slate-800 font-mono-tabular transition-colors hover:bg-slate-200 active:scale-[0.97] sm:min-h-[58px] sm:text-base dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           title="Tambah tiga nol (ribuan)"
         >
           000
