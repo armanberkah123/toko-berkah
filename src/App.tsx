@@ -30,7 +30,6 @@ import {
 import {
   formatAngka,
   formatRupiah,
-  formatSingkat,
   parseRupiahInput,
 } from './utils/currency';
 import {
@@ -42,8 +41,6 @@ import {
   saveTransactions,
   type ThemeMode,
 } from './utils/storage';
-
-const QUICK_CASH_NOMINALS = [10000, 20000, 50000, 100000, 200000];
 
 function createId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -313,15 +310,6 @@ export default function App() {
     setPaidRawInput(numericVal > 0 ? formatAngka(numericVal) : '0');
   };
 
-  const handleSetPaidNominal = (amount: number) => {
-    setPaidRawInput(formatAngka(amount));
-  };
-
-  const handleAddPaidNominal = (extra: number) => {
-    const next = paidAmount + extra;
-    setPaidRawInput(formatAngka(next));
-  };
-
   const handleCompleteTransaction = () => {
     if (liveTotal <= 0 || paidAmount < liveTotal) return;
 
@@ -366,7 +354,7 @@ export default function App() {
     <div className="min-h-dvh pt-safe pb-safe bg-[#F4F6F8] text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       {/* Top Bar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
-        <div className="mx-auto flex h-13 max-w-6xl items-center justify-between gap-2 px-3 sm:h-14 sm:gap-6 sm:px-6">
+        <div className="mx-auto flex h-11 max-w-6xl items-center justify-between gap-2 px-3 sm:h-14 sm:gap-6 sm:px-6">
           {/* Editable Store Name */}
           <div className="min-w-0 shrink-0">
             {editingStoreName ? (
@@ -386,15 +374,15 @@ export default function App() {
                   }}
                   placeholder="Nama toko..."
                   maxLength={32}
-                  className="min-h-[38px] w-32 rounded-lg border border-emerald-500 bg-white px-2.5 text-sm font-semibold text-slate-900 focus:outline-none sm:w-44 dark:bg-slate-800 dark:text-white"
+                  className="h-8 w-32 rounded-lg border border-emerald-500 bg-white px-2.5 text-xs font-semibold text-slate-900 focus:outline-none sm:min-h-[38px] sm:w-44 sm:text-sm dark:bg-slate-800 dark:text-white"
                   autoFocus
                 />
                 <button
                   type="submit"
-                  className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg bg-emerald-600 text-white transition-colors hover:bg-emerald-500"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white transition-colors hover:bg-emerald-500 sm:min-h-[38px] sm:min-w-[38px]"
                   aria-label="Simpan nama toko"
                 >
-                  <Check className="h-4 w-4" />
+                  <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </button>
               </form>
             ) : (
@@ -404,11 +392,11 @@ export default function App() {
                   setDraftStoreName(storeName);
                   setEditingStoreName(true);
                 }}
-                className="flex min-h-[40px] max-w-[145px] items-center gap-1.5 rounded-lg px-1.5 text-left text-base font-bold tracking-tight text-slate-900 transition-colors hover:bg-slate-100 sm:max-w-[220px] sm:text-lg dark:text-white dark:hover:bg-slate-800"
+                className="flex h-8 max-w-[145px] items-center gap-1 rounded-lg px-1.5 text-left text-sm font-bold tracking-tight text-slate-900 transition-colors hover:bg-slate-100 sm:min-h-[40px] sm:max-w-[220px] sm:gap-1.5 sm:text-lg dark:text-white dark:hover:bg-slate-800"
                 title="Klik untuk ganti nama toko"
               >
                 <span className="truncate">{storeName}</span>
-                <Pencil className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-slate-500" />
+                <Pencil className="h-3 w-3 shrink-0 text-slate-400 sm:h-3.5 sm:w-3.5 dark:text-slate-500" />
               </button>
             )}
           </div>
@@ -457,14 +445,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleToggleFullscreen}
-                className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-200 bg-white px-2.5 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 sm:min-h-[40px] sm:min-w-[40px] sm:rounded-xl sm:px-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 aria-label={isFullscreen ? 'Keluar layar penuh' : 'Layar penuh'}
                 title={isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'}
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-4 w-4" />
+                  <Minimize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 ) : (
-                  <Maximize2 className="h-4 w-4" />
+                  <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 )}
               </button>
             )}
@@ -472,23 +460,23 @@ export default function App() {
             <button
               type="button"
               onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-200 bg-white px-2.5 text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 sm:min-h-[40px] sm:min-w-[40px] sm:rounded-xl sm:px-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
               title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
             >
               {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
+                <Sun className="h-3.5 w-3.5 text-amber-400 sm:h-4 sm:w-4" />
               ) : (
-                <Moon className="h-4 w-4" />
+                <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               )}
             </button>
 
             <button
               type="button"
               onClick={handleNewTransaction}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 sm:px-3.5 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+              className="flex h-8 items-center gap-1 rounded-lg bg-slate-900 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0 sm:min-h-[40px] sm:gap-1.5 sm:rounded-xl sm:px-3.5 sm:py-2 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
               <span className="hidden sm:inline">Transaksi Baru</span>
               <span className="sm:hidden">Reset</span>
             </button>
@@ -497,14 +485,14 @@ export default function App() {
 
         {/* Mobile Nav Row */}
         <nav
-          className="flex h-11 items-center justify-between gap-2 border-t border-slate-100 px-3 sm:hidden dark:border-slate-800"
+          className="flex h-9 items-center justify-between gap-2 border-t border-slate-100 px-3 sm:hidden dark:border-slate-800"
           aria-label="Navigasi seluler"
         >
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setActiveTab('kasir')}
-              className={`min-h-[40px] border-b-2 px-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`h-9 border-b-2 px-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'kasir'
                   ? 'border-emerald-600 text-slate-900 dark:border-emerald-500 dark:text-white'
                   : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -515,7 +503,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('riwayat')}
-              className={`min-h-[40px] border-b-2 px-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`h-9 border-b-2 px-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'riwayat'
                   ? 'border-emerald-600 text-slate-900 dark:border-emerald-500 dark:text-white'
                   : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
@@ -527,7 +515,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('kasir')}
-              className="min-h-[40px] px-1 text-xs font-bold tracking-tight text-slate-700 transition-colors hover:text-emerald-600 whitespace-nowrap shrink-0 dark:text-slate-200 dark:hover:text-emerald-400"
+              className="h-9 px-1 text-xs font-bold tracking-tight text-slate-700 transition-colors hover:text-emerald-600 whitespace-nowrap shrink-0 dark:text-slate-200 dark:hover:text-emerald-400"
             >
               Kalkulator Kasir
             </button>
@@ -536,9 +524,9 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
+      <main className="mx-auto max-w-6xl px-2.5 py-2 sm:px-6 sm:py-6">
         {activeTab === 'kasir' && (
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-2 sm:gap-6 lg:grid-cols-12">
             {/* Left / Top: Arithmetic Calculator */}
             <div className="lg:col-span-6">
               <CashierKeypad
@@ -556,19 +544,19 @@ export default function App() {
 
             {/* Right / Bottom: Total, Uang Dibayar & Kembalian */}
             <div className="lg:col-span-6">
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
-                <div className="flex items-baseline justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
-                  <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
+              <section className="rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-900 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+                <div className="flex items-baseline justify-between border-b border-slate-200 pb-1.5 sm:pb-4 dark:border-slate-800">
+                  <span className="text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-300">
                     Total Belanja
                   </span>
-                  <span className="text-3xl font-bold tracking-tight text-slate-900 font-mono-tabular sm:text-4xl dark:text-white">
+                  <span className="text-xl font-bold tracking-tight text-slate-900 font-mono-tabular sm:text-4xl dark:text-white">
                     {formatRupiah(liveTotal)}
                   </span>
                 </div>
 
                 {/* Cash Paid Input */}
-                <div className="mt-5">
-                  <div className="flex items-center justify-between">
+                <div className="mt-2 flex items-center justify-between gap-2 sm:mt-5 sm:block">
+                  <div className="flex items-center justify-between shrink-0">
                     <label
                       htmlFor="paid-input"
                       className="text-xs font-semibold text-slate-600 dark:text-slate-300"
@@ -579,15 +567,15 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setPaidRawInput('')}
-                        className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                        className="hidden text-xs font-medium text-slate-500 hover:text-slate-900 sm:inline dark:text-slate-400 dark:hover:text-white"
                       >
                         Hapus
                       </button>
                     )}
                   </div>
 
-                  <div className="relative mt-2">
-                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base font-semibold text-slate-400 font-mono-tabular">
+                  <div className="relative flex-1 max-w-[220px] sm:mt-2 sm:max-w-none">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 font-mono-tabular sm:left-4 sm:text-base">
                       Rp
                     </span>
                     <input
@@ -598,110 +586,70 @@ export default function App() {
                       value={paidRawInput}
                       onChange={handlePaidInputChange}
                       placeholder="0"
-                      className="min-h-[54px] w-full rounded-xl border border-slate-200 bg-slate-50 pl-12 pr-4 text-right text-2xl font-bold text-slate-900 placeholder:text-slate-400 font-mono-tabular focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
+                      className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-right text-base font-bold text-slate-900 placeholder:text-slate-400 font-mono-tabular focus:border-emerald-600 focus:bg-white focus:outline-none sm:min-h-[54px] sm:rounded-xl sm:pl-12 sm:pr-4 sm:text-2xl dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
                     />
                   </div>
                   {paidAmount > 0 && (
-                    <p className="mt-1.5 text-right text-xs text-slate-500 font-mono-tabular dark:text-slate-400">
+                    <p className="mt-1.5 hidden text-right text-xs text-slate-500 font-mono-tabular sm:block dark:text-slate-400">
                       Terbaca: {formatRupiah(paidAmount)}
                     </p>
                   )}
-
-                  {/* Quick Rupiah Denomination Buttons */}
-                  <div className="mt-3.5 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      disabled={liveTotal <= 0}
-                      onClick={() => handleSetPaidNominal(liveTotal)}
-                      className="min-h-[42px] rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25"
-                    >
-                      Uang Pas
-                    </button>
-                    {QUICK_CASH_NOMINALS.map((nominal) => (
-                      <button
-                        key={nominal}
-                        type="button"
-                        onClick={() => handleSetPaidNominal(nominal)}
-                        className={`min-h-[42px] rounded-xl border px-3 py-2 text-xs font-semibold font-mono-tabular transition-colors whitespace-nowrap ${
-                          paidAmount === nominal
-                            ? 'border-emerald-600 bg-emerald-600 text-white dark:border-emerald-400'
-                            : 'border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-                        }`}
-                      >
-                        {formatSingkat(nominal)}
-                      </button>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => handleAddPaidNominal(5000)}
-                      className="min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 font-mono-tabular transition-colors hover:bg-slate-100 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-700"
-                    >
-                      +5rb
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleAddPaidNominal(10000)}
-                      className="min-h-[42px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 font-mono-tabular transition-colors hover:bg-slate-100 whitespace-nowrap dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-700"
-                    >
-                      +10rb
-                    </button>
-                  </div>
                 </div>
 
                 {/* Live Change / Kembalian Readout */}
-                <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/75">
+                <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 sm:mt-5 sm:rounded-xl sm:p-4 dark:border-slate-800 dark:bg-slate-950/75">
                   {liveTotal === 0 ? (
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                      <span className="text-xs font-medium text-slate-500 sm:text-sm dark:text-slate-400">
                         Kembalian
                       </span>
-                      <span className="text-2xl font-bold text-slate-400 font-mono-tabular dark:text-slate-500">
+                      <span className="text-lg font-bold text-slate-400 font-mono-tabular sm:text-2xl dark:text-slate-500">
                         Rp 0
                       </span>
                     </div>
                   ) : paidAmount === 0 ? (
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                        <span className="text-xs font-semibold text-slate-700 sm:text-sm dark:text-slate-300">
                           Kembalian
                         </span>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="hidden text-xs text-slate-500 sm:block dark:text-slate-400">
                           Ketik uang dibayar untuk hitung otomatis
                         </p>
                       </div>
-                      <span className="text-2xl font-bold text-slate-500 font-mono-tabular dark:text-slate-400">
+                      <span className="text-lg font-bold text-slate-500 font-mono-tabular sm:text-2xl dark:text-slate-400">
                         Rp 0
                       </span>
                     </div>
                   ) : changeAmount < 0 ? (
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
-                        <AlertCircle className="h-5 w-5 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-amber-700 sm:gap-2 dark:text-amber-400">
+                        <AlertCircle className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                         <div>
-                          <span className="block text-sm font-bold">Uang Kurang</span>
-                          <span className="text-xs text-amber-700/80 dark:text-amber-300/80">
+                          <span className="block text-xs font-bold sm:text-sm">Uang Kurang</span>
+                          <span className="hidden text-xs text-amber-700/80 sm:block dark:text-amber-300/80">
                             Masih kurang bayar
                           </span>
                         </div>
                       </div>
-                      <span className="text-2xl font-bold text-amber-700 font-mono-tabular sm:text-3xl dark:text-amber-400">
+                      <span className="text-lg font-bold text-amber-700 font-mono-tabular sm:text-3xl dark:text-amber-400">
                         {formatRupiah(Math.abs(changeAmount))}
                       </span>
                     </div>
                   ) : (
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
-                        <CheckCircle2 className="h-5 w-5 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-emerald-700 sm:gap-2 dark:text-emerald-400">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                         <div>
-                          <span className="block text-sm font-bold">
+                          <span className="block text-xs font-bold sm:text-sm">
                             {changeAmount === 0 ? 'Uang Pas' : 'Kembalian'}
                           </span>
-                          <span className="text-xs text-emerald-700/80 dark:text-emerald-300/80">
+                          <span className="hidden text-xs text-emerald-700/80 sm:block dark:text-emerald-300/80">
                             {changeAmount === 0 ? 'Pembayaran lunas' : 'Siap diberikan ke pembeli'}
                           </span>
                         </div>
                       </div>
-                      <span className="text-3xl font-bold tracking-tight text-emerald-700 font-mono-tabular sm:text-4xl dark:text-emerald-400">
+                      <span className="text-xl font-bold tracking-tight text-emerald-700 font-mono-tabular sm:text-4xl dark:text-emerald-400">
                         {formatRupiah(changeAmount)}
                       </span>
                     </div>
@@ -713,7 +661,7 @@ export default function App() {
                   type="button"
                   onClick={handleCompleteTransaction}
                   disabled={liveTotal <= 0 || paidAmount < liveTotal}
-                  className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 active:scale-[0.99] dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                  className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 active:scale-[0.99] sm:mt-5 sm:min-h-[48px] sm:rounded-xl sm:py-3 sm:text-sm dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
                 >
                   <Receipt className="h-4 w-4" />
                   <span>Selesai & Simpan Struk</span>

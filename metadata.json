@@ -1,5 +1,5 @@
 {
-  "name": "KasirKilat — Kalkulator Kasir",
+  "name": "Kalkulator Kasir",
   "description": "Kalkulator kasir cepat untuk menghitung belanjaan, uang bayar, kembalian instan, dan struk transaksi harian.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
