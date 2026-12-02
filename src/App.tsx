@@ -2,8 +2,6 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
-  Maximize2,
-  Minimize2,
   Moon,
   Pencil,
   Receipt,
@@ -73,29 +71,6 @@ export default function App() {
   const [editingStoreName, setEditingStoreName] = useState(false);
   const [draftStoreName, setDraftStoreName] = useState('');
   const [activeReceipt, setActiveReceipt] = useState<TransactionRecord | null>(null);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const canFullscreen =
-    typeof document !== 'undefined' && Boolean(document.fullscreenEnabled);
-
-  useEffect(() => {
-    const onFullscreenChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    };
-    document.addEventListener('fullscreenchange', onFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
-  }, []);
-
-  const handleToggleFullscreen = async () => {
-    try {
-      if (!document.fullscreenElement) {
-        await document.documentElement.requestFullscreen();
-      } else {
-        await document.exitFullscreen();
-      }
-    } catch {
-      // Ignore fullscreen rejections (e.g. unsupported iOS Safari)
-    }
-  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -435,27 +410,11 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Actions: Install (desktop) + Fullscreen + Theme + Reset */}
+          {/* Actions: Install (desktop) + Theme + Reset */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div className="hidden sm:block">
               <PWAInstallButton />
             </div>
-
-            {canFullscreen && (
-              <button
-                type="button"
-                onClick={handleToggleFullscreen}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 sm:min-h-[40px] sm:min-w-[40px] sm:rounded-xl sm:px-2.5 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-                aria-label={isFullscreen ? 'Keluar layar penuh' : 'Layar penuh'}
-                title={isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'}
-              >
-                {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                ) : (
-                  <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                )}
-              </button>
-            )}
 
             <button
               type="button"
